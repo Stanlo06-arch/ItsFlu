@@ -24,9 +24,6 @@ module.exports = async (member) => {
 
         const welcomeEmbed = new EmbedBuilder()
             .setColor(0x35BFFF)
-            .setAuthor({
-                name: "itsFlu",
-                iconURL: serverIcon || undefined
             })
             .setTitle("💙 Willkommen bei itsFlu!")
             .setDescription(
@@ -39,9 +36,9 @@ module.exports = async (member) => {
             .setThumbnail(userAvatar)
             .setImage(WELCOME_BANNER)
             .setFooter({
-                text: "Hosted by itsFlu • Erstellt von itsFlu Bot",
-                iconURL: serverIcon || undefined
-            })
+             text: "Hosted by 𝐈𝐭𝐬𝐅𝐥𝐮♕ • Erstellt von ♛ 𝖎𝖙𝖘𝕱𝖑𝖚𝖇𝖔𝖙♛"
+             })
+
             .setTimestamp();
 
         await channel.send({
