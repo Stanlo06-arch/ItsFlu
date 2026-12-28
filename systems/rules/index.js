@@ -8,12 +8,19 @@ const {
     ButtonStyle,
     MessageFlags,
     PermissionsBitField,
-    ComponentType
+    ComponentType,
+    SectionBuilder,
+    ThumbnailBuilder,
+    MediaGalleryBuilder,
+    MediaGalleryItemBuilder
 } = require("discord.js");
 
 const { channels, roles } = require("../../config/ids");
 
 const BUTTON_ID = "itsflu:accept_rules";
+
+const RULES_BANNER =
+    "https://cdn.discordapp.com/attachments/1510626895627288676/1587058385684135936/standard_4.gif?ex=6b338ecd&is=6b323d4d&hm=fee7fcf8b7c42a88d1e1763fdcce242c9d75663ec6928c174515a691cacde71f";
 
 // ==========================================
 // REGELWERK VERÖFFENTLICHEN
@@ -27,16 +34,30 @@ async function publishRules(client) {
         throw new Error("Regel-Kanal wurde nicht gefunden.");
     }
 
-    const container = new ContainerBuilder()
-        .setAccentColor(0x287BFF)
+    const serverIcon = channel.guild.iconURL({
+        extension: "png",
+        size: 256
+    });
 
+    const header = new SectionBuilder()
         .addTextDisplayComponents(
             new TextDisplayBuilder().setContent(
                 "# 📜 Die Serverregeln\n" +
                 "Willkommen bei **itsFlu**! 💙\n" +
                 "Bitte lies dir unsere Regeln aufmerksam durch."
             )
-        )
+        );
+
+    if (serverIcon) {
+        header.setThumbnailAccessory(
+            new ThumbnailBuilder().setURL(serverIcon)
+        );
+    }
+
+    const container = new ContainerBuilder()
+        .setAccentColor(0x287BFF)
+
+        .addSectionComponents(header)
 
         .addSeparatorComponents(
             new SeparatorBuilder()
@@ -87,9 +108,10 @@ async function publishRules(client) {
             )
         )
 
-        .addTextDisplayComponents(
-            new TextDisplayBuilder().setContent(
-                "-# itsFlu • Chill. Connect. Shop."
+        .addMediaGalleryComponents(
+            new MediaGalleryBuilder().addItems(
+                new MediaGalleryItemBuilder()
+                    .setURL(RULES_BANNER)
             )
         );
 
