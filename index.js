@@ -6,13 +6,14 @@ const {
     Events
 } = require("discord.js");
 
-// Events laden
+// Events und Systeme laden
 const readyEvent = require("./events/ready");
 const interactionEvent = require("./events/interactionCreate");
+const welcomeEvent = require("./systems/welcome");
 
 // Token überprüfen
 if (!process.env.DISCORD_TOKEN) {
-    console.error("❌ DISCORD_TOKEN fehlt in Railway!");
+    console.error("❌ DISCORD_TOKEN fehlt!");
     process.exit(1);
 }
 
@@ -26,10 +27,17 @@ const client = new Client({
 
 // Bot ist online
 client.once(Events.ClientReady, async () => {
+    console.log(`💙 ${client.user.tag} ist online!`);
+
     await readyEvent(client);
 });
 
-// Button-Interaktionen
+// Neue Mitglieder begrüßen
+client.on(Events.GuildMemberAdd, async (member) => {
+    await welcomeEvent(member);
+});
+
+// Button- und Menü-Interaktionen
 client.on(
     Events.InteractionCreate,
     async (interaction) => {
