@@ -12,11 +12,6 @@ module.exports = async (member) => {
 
         if (!channel) return;
 
-        const serverIcon = member.guild.iconURL({
-            extension: "png",
-            size: 256
-        });
-
         const userAvatar = member.user.displayAvatarURL({
             extension: "png",
             size: 256
@@ -24,7 +19,6 @@ module.exports = async (member) => {
 
         const welcomeEmbed = new EmbedBuilder()
             .setColor(0x35BFFF)
-            })
             .setTitle("💙 Willkommen bei itsFlu!")
             .setDescription(
                 `Hey ${member} 👋\n\n` +
@@ -36,9 +30,8 @@ module.exports = async (member) => {
             .setThumbnail(userAvatar)
             .setImage(WELCOME_BANNER)
             .setFooter({
-             text: "Hosted by 𝐈𝐭𝐬𝐅𝐥𝐮♕ • Erstellt von ♛ 𝖎𝖙𝖘𝕱𝖑𝖚𝖇𝖔𝖙♛"
-             })
-
+                text: "Hosted by 𝐈𝐭𝐬𝐅𝐥𝐮♕ • Erstellt von ♛ 𝖎𝖙𝖘𝕱𝖑𝖚𝖇𝖔𝖙♛"
+            })
             .setTimestamp();
 
         await channel.send({
